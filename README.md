@@ -18,3 +18,8 @@ Chamados, indisponibilidade, visitas técnicas, satisfação, precisão dos aler
 
 Este protótipo foi criado com apoio de inteligência artificial (IA), utilizando Muse / Claude, na elaboração do painel, da apresentação e da documentação.
 
+
+## Site
+
+Acesse o painel publicado: [https://rasources.github.io/claro-cuida-antes/](https://rasources.github.io/claro-cuida-antes/)
+

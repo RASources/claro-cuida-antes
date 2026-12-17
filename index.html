@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Claro Cuida Antes: painel do piloto</title>
+<meta name="claude:search" content="Painel interativo do piloto fictício Claro Cuida Antes, de manutenção preditiva de internet e casa conectada. Compara domicílios do piloto e do grupo de controle em chamados, indisponibilidade, visitas técnicas, satisfação e precisão dos alertas, com filtros por região, modelo de roteador e período. Semelhante a um dashboard de Power BI de operações de telecom.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#14202b;--mut:#5b6b7a;--line:#d9e0e6;--red:#d8232a;--green:#0f7b6c;--amber:#b87a0a;--gray:#8b98a5;--soft:#f5f7f9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161d;--card:#18222c;--ink:#e8eef3;--mut:#9aabb9;--line:#2b3a47;--soft:#1e2a35;--red:#ff5a5f;--green:#3fc5b0;--amber:#e0a63a}}
+:root[data-theme="dark"]{--bg:#0f161d;--card:#18222c;--ink:#e8eef3;--mut:#9aabb9;--line:#2b3a47;--soft:#1e2a35;--red:#ff5a5f;--green:#3fc5b0;--amber:#e0a63a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 40px}
+h1,h2,.num{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0 0 6px;letter-spacing:-.02em}
+h2{font-size:18px;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 16px;max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:18px}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:3px}
+select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-width:150px}
+select:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.read{background:var(--card);border-left:5px solid var(--red);padding:14px 16px;border-radius:4px;margin-bottom:18px;font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.kpi.wide{grid-column:span 2}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}
+.kpi .l{font-size:13px;color:var(--mut)}
+.kpi .num{font-size:30px;font-weight:700;line-height:1.15;margin:2px 0}
+.kpi .d{font-size:13px;color:var(--mut)}
+.good{color:var(--green)}.bad{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+.c7{grid-column:span 7}.c5{grid-column:span 5}.c6{grid-column:span 6}.c12{grid-column:span 12}
+@media(max-width:860px){.c7,.c5,.c6{grid-column:span 12}}
+.note{font-size:13px;color:var(--mut);margin:0 0 10px}
+svg{width:100%;height:auto;display:block}
+.leg{display:flex;gap:16px;font-size:14px;margin-top:6px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.row{display:grid;grid-template-columns:150px 1fr 64px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.track{background:var(--soft);height:14px;border-radius:7px;overflow:hidden}
+.fill{height:100%;border-radius:7px}
+.row b{text-align:right}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mut)}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-weight:600;font-size:13px;color:#fff}
+.foot{color:var(--mut);font-size:13px;margin-top:18px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer}
+.chk{list-style:none;margin:0;padding:0}.chk li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.chk b{min-width:92px}
+.ro{font-size:14px;min-height:22px;margin-top:8px}
+input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:130px}
+input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+details{margin-top:14px;font-size:14px;color:var(--mut)}summary{cursor:pointer;color:var(--ink);font-weight:600}
+@media print{body{background:#fff}.noprint{display:none}.card,.kpi{break-inside:avoid}}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}.bar label{flex:1 1 150px}.bar select,.bar input{width:100%}}
+@media(max-width:520px){.wrap{padding:14px 12px 32px}.kpi{padding:12px}.kpi .num{font-size:24px}.row{grid-template-columns:100px 1fr 52px;gap:8px}.read{font-size:16px}.top button{padding:6px 10px}#line svg text{font-size:20px}}
+@media(max-width:340px){.kpis{grid-template-columns:1fr}.kpi.wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><h1>Claro Cuida Antes</h1><button id="th" class="noprint" type="button">Modo escuro</button></div>
+<p class="sub"><span class="pill" style="background:var(--ink);color:var(--bg);margin-right:8px">Dados fictícios</span>Piloto de manutenção preditiva da internet e da casa conectada. Compara 1.200 domicílios monitorados com 1.200 domicílios de controle ao longo de 12 semanas.</p>
+
+<div class="bar">
+<label>Região<select id="reg"><option value="all">Todas</option></select></label>
+<label>Modelo do roteador<select id="mod"><option value="all">Todos</option></select></label>
+<label>Período<select id="per"><option value="12">12 semanas</option><option value="8">Últimas 8 semanas</option><option value="4">Últimas 4 semanas</option></select></label>
+<label>Custo por visita (R$)<input id="cv" type="number" min="0" value="180"></label><label>Custo por atendimento (R$)<input id="ca" type="number" min="0" value="22"></label><label>Custo por alerta falso (R$)<input id="cf" type="number" min="0" value="4"></label>
+</div>
+
+<div class="read" id="read" aria-live="polite"></div>
+<div class="kpis" id="kpis"></div>
+
+<div class="grid">
+<section class="card c7">
+<h2>Chamados por 1.000 domicílios, por semana</h2>
+<p class="note">Piloto inclui chamados reativos e chamados abertos de forma preditiva.</p>
+<div id="line"></div><div class="ro" id="ro" aria-live="polite">Passe o mouse ou toque no gráfico para ver cada semana.</div>
+<div class="leg"><span><i style="background:var(--gray)"></i>Controle</span><span><i style="background:var(--red)"></i>Piloto</span><span><i style="background:var(--green)"></i>Meta de 35% de redução</span></div>
+</section>
+
+<section class="card c5">
+<h2>Faixas de risco no piloto</h2>
+<p class="note">Domicílios monitorados, pelo índice de risco de falha (0 a 100).</p>
+<div id="risk"></div>
+<h2 style="margin-top:18px">Resolvido sem visita, por ação</h2>
+<p class="note">Ação automática que resolveu o problema antes da queda.</p>
+<div id="act"></div>
+</section>
+
+<section class="card c6">
+<h2>Precisão dos alertas por modelo</h2>
+<p class="note">Alertas que anteciparam uma falha real. Modelos com precisão menor pedem ajuste do algoritmo.</p>
+<div id="prec"></div>
+</section>
+
+<section class="card c6">
+<h2>Governança e consentimento</h2>
+<p class="note">Coleta só de dados técnicos, com opção de desativar o monitoramento.</p>
+<div id="gov"></div>
+</section>
+
+<section class="card c6"><h2>Funil de alertas do piloto</h2><p class="note">Do alerta ao resultado, no período filtrado.</p><div id="fun"></div></section>
+<section class="card c6"><h2>Redução de chamados por região</h2><p class="note">Respeita os filtros de modelo e período. Verde indica meta atingida.</p><div id="rgn"></div></section>
+<section class="card c12"><h2>Critérios para expandir o piloto</h2><p class="note">A expansão só avança se todos os critérios forem atendidos.</p><ul class="chk" id="chk"></ul><p class="ro" id="verd"></p></section>
+<section class="card c12">
+<h2>Domicílios com maior risco agora</h2>
+<p class="note">Retrato atual, que não muda com o período escolhido. Fila para ação automática, aviso ao cliente ou chamado preditivo. Revisão humana nos casos críticos.</p>
+<label class="noprint" style="margin-bottom:8px;width:210px">Faixa de risco<select id="band"><option value="0">Todas</option><option value="60">Alto (60 ou mais)</option><option value="30">Médio e alto (30 ou mais)</option></select></label><p class="note" id="cnt"></p>
+<div class="scroll"><table><thead><tr><th>Domicílio</th><th>Região</th><th>Modelo</th><th>Risco</th><th>Causa provável</th><th>Ação sugerida</th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+</div>
+
+<details><summary>Metodologia e premissas</summary><p>Piloto e controle têm o mesmo tamanho. O algoritmo leva 4 semanas para atingir a capacidade total de detecção. Os custos unitários são editáveis nos campos do topo. Indisponibilidade: 5,5 h por falha reativa e 1,2 h por chamado preditivo. Visitas: 55% das falhas reativas e 30% dos chamados preditivos. O CSAT vem de uma fórmula, não de pesquisa. Para salvar em PDF, use a exportação da página do artefato.</p></details>
+<p class="foot"><b>Premissas assumidas, não são dados reais da Claro:</b> os custos unitários são editáveis nos campos do topo; a indisponibilidade é de 5,5 h por falha reativa e 1,2 h por chamado preditivo.</p>
+<p class="foot">Dados fictícios gerados para demonstração: 2.400 domicílios, 12 semanas, 7% do grupo piloto com monitoramento desativado. Indisponibilidade e visitas usam médias assumidas por tipo de ocorrência.</p>
+</div>
+
+<script>
+let s=20261216;const rnd=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};
+const REG=[['Sudeste',.42,1],['Sul',.16,.9],['Nordeste',.24,1.2],['Centro-Oeste',.1,1],['Norte',.08,1.35]];
+const MOD=[['AX-3000',.3,.8,.8],['AC-1200',.35,1,1],['N-600',.2,1.5,1.7],['ONT Combo X',.15,1.15,1.1]];
+const ACT=[['Trocar canal Wi-Fi',.78,.4],['Atualizar firmware',.7,.25],['Reiniciar no melhor horário',.62,.35]];
+const pick=a=>{let r=rnd(),c=0;for(const x of a){c+=x[1]||x[2];if(r<c)return x}return a[a.length-1]};
+const $=id=>document.getElementById(id),pt=n=>n.toLocaleString('pt-BR');
+const fmt=(n,d=1)=>n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const H=[],E=[];
+for(let i=0;i<2400;i++){
+ const r=pick(REG),m=pick(MOD),lr=Math.pow(rnd(),3),g=i%2?'p':'c';
+ const h={id:'DOM-'+String(1000+i),reg:r[0],mod:m[0],mi:MOD.indexOf(m),g,out:g=='p'&&rnd()<.07,lr,
+  sig:-(52+lr*30+rnd()*5),loss:.2+lr*5+rnd(),reb:Math.round(lr*9+rnd()*2),tmp:48+lr*30+rnd()*6,fw:rnd()<.12+lr*.5};
+ h.risk=Math.round(Math.min(99,100*(lr*.85+rnd()*.15)));H.push(h);
+ const p=(.01+.065*lr)*r[2]*m[2];
+ for(let w=1;w<=12;w++){
+  const ramp=Math.min(1,w/4);
+  if(g=='p'&&!h.out&&rnd()<(.005+.006*lr)*ramp*m[3]*2)E.push([i,w,'F',0]);
+  if(rnd()<p){
+   if(g=='c'||h.out||rnd()>=.68*ramp)E.push([i,w,'R',0]);
+   else{const a=pick(ACT),ai=ACT.indexOf(a);E.push([i,w,rnd()<a[1]?'P':'T',ai])}
+  }
+ }
+}
+REG.forEach(r=>$('reg').add(new Option(r[0],r[0])));MOD.forEach(m=>$('mod').add(new Option(m[0],m[0])));
+
+function agg(){
+ const reg=$('reg').value,mod=$('mod').value,n=+$('per').value,w0=13-n;
+ const ok=h=>(reg=='all'||h.reg==reg)&&(mod=='all'||h.mod==mod);
+ const N={c:0,p:0};H.forEach(h=>{if(ok(h))N[h.g]++});
+ const a={N,n,wk:{c:Array(13).fill(0),p:Array(13).fill(0)},R:{c:0,p:0},P:0,T:0,F:0,down:{c:0,p:0},vis:{c:0,p:0},act:ACT.map(()=>[0,0]),mp:MOD.map(()=>[0,0])};
+ E.forEach(([hi,w,t,ai])=>{
+  if(w<w0)return;const h=H[hi];if(!ok(h))return;const g=h.g;
+  if(t=='R'){a.wk[g][w]++;a.R[g]++;a.down[g]+=5.5;a.vis[g]+=.55}
+  else if(t=='P'){a.P++;a.act[ai][0]++;a.act[ai][1]++;a.mp[h.mi][0]++}
+  else if(t=='T'){a.T++;a.wk.p[w]++;a.act[ai][0]++;a.down.p+=1.2;a.vis.p+=.3;a.mp[h.mi][0]++}
+  else{a.F++;a.mp[h.mi][1]++}
+ });
+ return a;
+}
+const d0=(x,y)=>y?x/y:0;
+function render(){
+ const a=agg(),{N,n}=a;
+ const tk={c:a.R.c,p:a.R.p+a.T};
+ const rate={c:d0(tk.c,N.c*n)*1000,p:d0(tk.p,N.p*n)*1000};
+ const red=rate.c?1-rate.p/rate.c:0;
+ const mo=4.33/n;
+ const dn={c:d0(a.down.c,N.c)*mo,p:d0(a.down.p,N.p)*mo};
+ const vs={c:d0(a.vis.c,N.c)*mo*1000,p:d0(a.vis.p,N.p)*mo*1000};
+ const cs={c:Math.max(1,4.55-14*d0(a.R.c,N.c*n)),p:Math.min(5,4.55-14*d0(a.R.p,N.p*n)+3*d0(a.P,N.p*n))};
+ const prec=d0(a.P+a.T,a.P+a.T+a.F);
+ const cv=+$('cv').value||0,ca=+$('ca').value||0,cf=+$('cf').value||0;
+ const sv=(d0(tk.c,N.c)-d0(tk.p,N.p))*N.p*ca+(d0(a.vis.c,N.c)-d0(a.vis.p,N.p))*N.p*cv-a.F*cf;
+ $('read').innerHTML=`Com o Claro Cuida Antes, o piloto teve <b>${fmt(red*100,0)}% menos chamados</b> que o controle: ${fmt(rate.p)} contra ${fmt(rate.c)} por 1.000 domicílios por semana. Foram <b>${pt(a.P)} falhas evitadas</b> por ação automática.`;
+ const K=[
+  ['Redução de chamados',fmt(red*100,0)+'%',`meta de 35%; ${fmt(rate.p)} vs ${fmt(rate.c)} por 1.000 dom./sem.`,red>=.35],
+  ['Falhas evitadas',pt(a.P),`${pt(a.T)} viraram chamado preditivo`,1],
+  ['Indisponibilidade',fmt(dn.p,2)+' h',`por domicílio/mês (controle ${fmt(dn.c,2)} h)`,dn.p<dn.c],
+  ['Visitas técnicas',fmt(vs.p,0),`por 1.000 dom./mês (controle ${fmt(vs.c,0)})`,vs.p<vs.c],
+  ['Satisfação (CSAT)',fmt(cs.p,2),`controle ${fmt(cs.c,2)} em 5`,cs.p>cs.c],
+  ['Precisão dos alertas',fmt(prec*100,0)+'%',`${pt(a.F)} alertas falsos`,prec>.7],
+  ['Economia estimada','R$ '+pt(Math.round(sv)),'visitas e atendimentos evitados, menos alertas falsos; custos editáveis no topo',sv>0]];
+ $('kpis').innerHTML=K.map((k,i)=>`<div class="kpi${i==6?' wide':''}"><div class="l">${k[0]}</div><div class="num ${k[3]?'good':'bad'}">${k[1]}</div><div class="d">${k[2]}</div></div>`).join('');
+ line(a);
+ const al=a.P+a.T+a.F;
+ $('fun').innerHTML=[['Alertas emitidos',al,'var(--gray)'],['Falha real antecipada',a.P+a.T,'var(--green)'],['Evitada automaticamente',a.P,'var(--green)'],['Chamado preditivo',a.T,'var(--amber)'],['Alerta falso',a.F,'var(--red)']].map(x=>bar(x[0],d0(x[1],al)*100,pt(x[1]),x[2])).join('');
+ $('rgn').innerHTML=REG.map(r=>{const v=regRed(r[0])*100;return bar(r[0],v,fmt(v,0)+'%',v>=35?'var(--green)':'var(--amber)')}).join('');
+ const pl2=H.filter(h=>h.g=='p'&&($('reg').value=='all'||h.reg==$('reg').value)&&($('mod').value=='all'||h.mod==$('mod').value));
+ const optr=d0(pl2.filter(h=>h.out).length,pl2.length);
+ const mpr=Math.min(...a.mp.map(x=>x[0]+x[1]?x[0]/(x[0]+x[1]):1));
+ const C=[['Redução de chamados de 35% ou mais',red>=.35,fmt(red*100,0)+'%'],['Precisão dos alertas acima de 70%',prec>.7,fmt(prec*100,0)+'%'],['Todos os modelos com precisão acima de 65%',mpr>.65,'pior modelo: '+fmt(mpr*100,0)+'%'],['Desativações de monitoramento abaixo de 10%',optr<.1,fmt(optr*100,0)+'%'],['Satisfação do piloto acima do controle',cs.p>cs.c,fmt(cs.p,2)+' vs '+fmt(cs.c,2)]];
+ $('chk').innerHTML=C.map(c=>`<li><b class="${c[1]?'good':'bad'}">${c[1]?'Atende':'Não atende'}</b><span>${c[0]} (${c[2]})</span></li>`).join('');
+ const nf=C.filter(c=>!c[1]).map(c=>c[0].toLowerCase());
+ $('verd').innerHTML=nf.length?`<b>Ajustar antes de expandir:</b> ${nf.join('; ')}.`:'<b class="good">Pronto para expandir para uma segunda região.</b>';
+ const wm=MOD[a.mp.map(x=>x[0]+x[1]?x[0]/(x[0]+x[1]):1).reduce((m,v,i,r)=>v<r[m]?i:m,0)][0],wr=REG.map(r=>[r[0],regRed(r[0])]).sort((x,y)=>x[1]-y[1])[0];
+ $('verd').innerHTML+=`<br>Maior oportunidade de ajuste: modelo <b>${wm}</b> (menor precisão) e região <b>${wr[0]}</b> (menor redução, ${fmt(wr[1]*100,0)}%).`;
+ // risco
+ const b=[['Baixo (0 a 29)',0,29,'var(--green)'],['Médio (30 a 59)',30,59,'var(--amber)'],['Alto (60 a 100)',60,100,'var(--red)']];
+ const reg=$('reg').value,mod=$('mod').value;
+ const mon=H.filter(h=>h.g=='p'&&!h.out&&(reg=='all'||h.reg==reg)&&(mod=='all'||h.mod==mod));
+ $('risk').innerHTML=b.map(x=>{const c=mon.filter(h=>h.risk>=x[1]&&h.risk<=x[2]).length;return bar(x[0],d0(c,mon.length)*100,pt(c),x[3])}).join('');
+ $('act').innerHTML=ACT.map((x,i)=>bar(x[0],d0(a.act[i][1],a.act[i][0])*100,fmt(d0(a.act[i][1],a.act[i][0])*100,0)+'%','var(--green)')).join('');
+ $('prec').innerHTML=MOD.map((m,i)=>{const p=d0(a.mp[i][0],a.mp[i][0]+a.mp[i][1])*100;return bar(m[0],p,fmt(p,0)+'%',p<70?'var(--amber)':'var(--green)')}).join('');
+ const all=H.filter(h=>h.g=='p'&&(reg=='all'||h.reg==reg)&&(mod=='all'||h.mod==mod));
+ const oo=all.filter(h=>h.out).length;
+ $('gov').innerHTML=bar('Monitoramento ativo',d0(all.length-oo,all.length)*100,pt(all.length-oo),'var(--green)')+bar('Desativado pelo cliente',d0(oo,all.length)*100,pt(oo),'var(--gray)')+`<p class="note" style="margin-top:12px">Domicílios com monitoramento desativado seguem o fluxo reativo. Cada alerta guarda a causa provável para auditoria.</p>`;
+ // tabela
+ const cause=h=>{const f=[[(-h.sig-52)/30,'Sinal fraco','Trocar canal Wi-Fi'],[h.loss/5.2,'Perda de pacotes e interferência','Trocar canal e abrir chamado preditivo'],[(h.tmp-48)/30,'Superaquecimento do equipamento','Avisar o cliente sobre ventilação'],[h.reb/9,'Reinícios frequentes','Reiniciar no melhor horário e abrir chamado']];
+  if(h.fw)f.push([.9,'Firmware desatualizado','Atualizar firmware na madrugada']);return f.sort((x,y)=>y[0]-x[0])[0]};
+ const bd=+$('band').value,lst=mon.filter(h=>h.risk>=bd).sort((x,y)=>y.risk-x.risk);
+ $('cnt').textContent=`${pt(lst.length)} domicílios nessa faixa; mostrando os 8 de maior risco.`;
+ $('tb').innerHTML=lst.slice(0,8).map(h=>{const c=cause(h);return `<tr><td>${h.id}</td><td>${h.reg}</td><td>${h.mod}</td><td><span class="pill" style="background:${h.risk>=60?'var(--red)':'var(--amber)'}">${h.risk}</span></td><td>${c[1]}</td><td>${c[2]}</td></tr>`}).join('')||'<tr><td colspan="6">Nenhum domicílio nesse filtro.</td></tr>';
+}
+function bar(l,v,t,c){return `<div class="row"><span>${l}</span><div class="track"><div class="fill" style="width:${Math.max(2,v)}%;background:${c}"></div></div><b>${t}</b></div>`}
+function line(a){
+ const w0=13-a.n,W=640,Ht=240,L=38,B=26,T=10,R=12;
+ const ser=['c','p'].map(g=>{const o=[];for(let w=w0;w<=12;w++)o.push(d0(a.wk[g][w],a.N[g])*1000);return o});
+ const mx=Math.max(5,...ser[0],...ser[1])*1.15,nx=ser[0].length;
+ const X=i=>L+(nx>1?i*(W-L-R)/(nx-1):0),Y=v=>T+(Ht-T-B)*(1-v/mx);
+ let g='';for(let k=0;k<=4;k++){const v=mx*k/4;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${fmt(v,0)}</text>`}
+ for(let i=0;i<nx;i++)g+=`<text x="${X(i)}" y="${Ht-6}" text-anchor="middle" font-size="12" fill="var(--mut)">S${w0+i}</text>`;
+ const pl=(d,c)=>`<polyline fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" points="${d.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>`;
+ $('line').innerHTML=`<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Chamados por 1.000 domicílios por semana, controle e piloto">${g}${pl(ser[0],'var(--gray)')}<polyline fill="none" stroke="var(--green)" stroke-width="2" stroke-dasharray="6 5" points="${ser[0].map((v,i)=>X(i)+','+Y(v*.65)).join(' ')}"/>${pl(ser[1],'var(--red)')}<rect id="hv" x="0" y="0" width="${W}" height="${Ht}" fill="transparent"/></svg>`;
+ const rd=e=>{const r=$('hv').getBoundingClientRect();const i=Math.max(0,Math.min(nx-1,Math.round(((e.clientX-r.left)/r.width*W-L)/((W-L-R)/Math.max(1,nx-1)))));$('ro').textContent=`Semana ${w0+i}: controle ${fmt(ser[0][i])}, piloto ${fmt(ser[1][i])}, meta ${fmt(ser[0][i]*.65)} por 1.000 domicílios.`};
+ $('hv').addEventListener('pointermove',rd);$('hv').addEventListener('click',rd);
+}
+function regRed(rn){const m=$('mod').value,w0=13-+$('per').value,N={c:0,p:0},t={c:0,p:0};H.forEach(h=>{if(h.reg==rn&&(m=='all'||h.mod==m))N[h.g]++});E.forEach(([i,w,y])=>{const h=H[i];if(w<w0||h.reg!=rn||(m!='all'&&h.mod!=m)||y=='F'||y=='P')return;t[h.g]++});const rc=d0(t.c,N.c);return rc?1-d0(t.p,N.p)/rc:0}
+['reg','mod','per','band','cv','ca','cf'].forEach(i=>$(i).addEventListener('input',render));
+const dk=()=>(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))=='dark';
+$('th').textContent=dk()?'Modo claro':'Modo escuro';
+$('th').onclick=()=>{const d=dk();document.documentElement.dataset.theme=d?'light':'dark';$('th').textContent=d?'Modo escuro':'Modo claro'};
+render();
+</script>
+</body>
+</html>

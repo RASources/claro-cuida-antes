@@ -13,3 +13,8 @@ Todos os dados são fictícios, gerados para demonstração, com premissas edit�
 
 ## Indicadores acompanhados
 Chamados, indisponibilidade, visitas técnicas, satisfação, precisão dos alertas, economia estimada e desativação do monitoramento.
+
+## Uso de IA
+
+Este protótipo foi criado com apoio de inteligência artificial (IA), utilizando Muse / Claude, na elaboração do painel, da apresentação e da documentação.
+
